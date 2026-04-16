@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Resume Analyzer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:linear-gradient(135deg,#0f172a,#1e3a8a,#06b6d4);min-height:100vh;padding:40px;color:#fff}
+.container{max-width:900px;margin:auto;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);padding:30px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+h1{text-align:center;font-size:38px;margin-bottom:10px}
+.subtitle{text-align:center;opacity:.9;margin-bottom:25px}
+label{display:block;margin:14px 0 8px;font-weight:bold}
+input[type=file],textarea{width:100%;padding:14px;border:none;border-radius:12px;font-size:15px}
+textarea{min-height:180px;resize:vertical}
+button{width:100%;margin-top:18px;padding:14px;border:none;border-radius:12px;background:linear-gradient(90deg,#22c55e,#14b8a6);color:#fff;font-size:18px;font-weight:bold;cursor:pointer}
+button:hover{transform:translateY(-2px)}
+.results{margin-top:28px;background:#ffffff;color:#111827;padding:22px;border-radius:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.card{background:#f3f4f6;padding:16px;border-radius:14px}
+ul{padding-left:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🚀 AI Resume Analyzer</h1>
+<p class="subtitle">Match your resume with any job description & improve ATS score</p>
+<form action="/analyze" method="post" enctype="multipart/form-data">
+<label>Upload Resume (PDF)</label>
+<input type="file" name="resume" required>
+<label>Paste Job Description</label>
+<textarea name="jd" placeholder="Paste AI/ML Job Description here..." required></textarea>
+<button type="submit">Analyze Resume</button>
+</form>
+{% if score %}
+<div class="results">
+<h2>Analysis Report</h2>
+<div class="grid">
+<div class="card"><h3>Match Score</h3><p>{{score}}%</p></div>
+<div class="card"><h3>ATS Score</h3><p>{{ats}}%</p></div>
+</div>
+<div class="card"><h3>Resume Skills</h3><p>{{resume_skills}}</p></div><br>
+<div class="card"><h3>Missing Skills</h3><p>{{missing}}</p></div><br>
+<div class="card"><h3>Suggestions</h3><ul>{% for s in suggestions %}<li>{{s}}</li>{% endfor %}</ul></div>
+</div>
+{% endif %}
+</div>
+</body>
+</html>
